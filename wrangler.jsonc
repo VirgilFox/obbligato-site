@@ -1,0 +1,8 @@
+// Cloudflare deploy settings: serves this folder as a static website (obbligatoapp.com).
+{
+  "name": "obbligato-site",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "."
+  }
+}
