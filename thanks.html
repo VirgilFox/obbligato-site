@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thank you | Obbligato</title>
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="img/logo.png" type="image/png">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="./"><img src="img/logo.png" alt="" height="26"> <span class="wordmark">Obbligato</span></a>
+    <nav><a href="./#download">Download</a><a href="./#pricing">Pricing</a></nav>
+  </div>
+</header>
+<main class="wrap legal">
+<h1>Thank you!</h1>
+<p id="status">Getting your licence key&hellip; this usually takes a few seconds.</p>
+<div id="keys"></div>
+<div id="after" hidden>
+  <h2>To unlock Obbligato</h2>
+  <p>Open Obbligato, go to the Library's menu and tap <strong>License</strong>. Paste the key and tap
+  <strong>Apply</strong>. The device needs to be online for that one moment.</p>
+  <p>Each key unlocks one device. We've also emailed <span id="email">your key</span> to you, so you
+  have a copy for later.</p>
+</div>
+<p class="note">Problem? Email <a href="mailto:apps@samnelsonmusic.com">apps@samnelsonmusic.com</a>
+and include your receipt from Paddle.</p>
+</main>
+<script>
+(function () {
+  var m = /[?&]txn=([A-Za-z0-9_]+)/.exec(location.search);
+  var status = document.getElementById('status');
+  if (!m) { status.textContent = 'Your licence key is on its way by email.'; return; }
+  var tries = 0;
+  function show(o) {
+    status.textContent = o.keys.length > 1 ? 'Here are your licence keys:' : 'Here is your licence key:';
+    var box = document.getElementById('keys');
+    o.keys.forEach(function (k) {
+      var h = document.createElement('h2'); h.textContent = k.label; box.appendChild(h);
+      var d = document.createElement('div'); d.className = 'keybox'; d.textContent = k.key; box.appendChild(d);
+      var b = document.createElement('button'); b.className = 'btn secondary copy'; b.textContent = 'Copy key';
+      b.onclick = function () { navigator.clipboard.writeText(k.key).then(function () { b.textContent = 'Copied'; }); };
+      box.appendChild(b);
+    });
+    if (o.email) document.getElementById('email').textContent = 'a copy to ' + o.email;
+    document.getElementById('after').hidden = false;
+  }
+  function poll() {
+    fetch('https://activate.obbligatoapp.com/v1/order/' + m[1]).then(function (r) { return r.json(); })
+      .then(function (o) { if (o.ok) show(o); else retry(); }).catch(retry);
+  }
+  function retry() {
+    if (++tries > 45) { status.textContent = 'Your payment went through. Your licence key is taking longer than usual, but it will arrive by email shortly.'; return; }
+    setTimeout(poll, 4000);
+  }
+  poll();
+})();
+</script>
+
+<footer>
+  <div class="wrap">
+    <span>&copy; 2026 Continuo Labs, LLC</span>
+    <span>
+      <a href="mailto:apps@samnelsonmusic.com">Contact</a>
+      <a href="terms.html">Terms</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="refunds.html">Refunds</a>
+    </span>
+  </div>
+</footer>
+</body>
+</html>

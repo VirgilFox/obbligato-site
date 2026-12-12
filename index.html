@@ -226,7 +226,11 @@
           <li>All future updates included</li>
           <li>14-day money-back guarantee</li>
         </ul>
-        <a class="btn primary disabled" id="buy" href="#">Buy: coming soon</a>
+        <div class="buy-row">
+          <a class="btn primary" href="#" data-buy="ink">Buy for Boox</a>
+          <a class="btn primary" href="#" data-buy="windows">Buy for Windows</a>
+        </div>
+        <p class="small-note">Android: unlock inside the app through Google Play.</p>
       </div>
     </div>
     <p class="note">A license for Obbligato Ink or Obbligato for Windows unlocks one device; a
@@ -250,6 +254,8 @@
   </div>
 </footer>
 
+<script src="https://cdn.paddle.com/paddle/v2/paddle.js"></script>
+<script src="buy.js"></script>
 <script>
 // Point the download buttons at the newest release. The fallbacks in the HTML (the releases
 // page) still work if GitHub can't be reached.
